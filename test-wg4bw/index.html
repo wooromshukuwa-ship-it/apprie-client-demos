@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>見積→売値計算 デモ（テスト）</title>
+<style>
+:root{--br:#4A2C1A;--or:#F07A1F;--cr:#FFF8EE;--pe:#FFE3CC;--ln:#EFE3D6}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif;color:var(--br);background:var(--cr)}
+header{background:#fff;border-bottom:1px solid var(--ln);padding:14px 20px;display:flex;align-items:center;gap:10px}
+header b{font-size:16px}.tag{font-size:11px;background:var(--pe);color:#D9432F;border-radius:99px;padding:2px 10px;font-weight:700}
+main{max-width:960px;margin:0 auto;padding:20px;display:grid;grid-template-columns:1.2fr 1fr;gap:18px}
+@media(max-width:760px){main{grid-template-columns:1fr}}
+.card{background:#fff;border-radius:14px;padding:18px;box-shadow:0 8px 24px -14px rgba(120,70,30,.35)}
+h2{font-size:14px;margin:0 0 12px;color:#9a7b62}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:8px 6px;border-bottom:1px solid var(--ln);text-align:left}
+th{font-size:12px;color:#9a7b62;font-weight:600}td.n{text-align:right}input[type=number]{width:64px;padding:6px;border:1px solid var(--ln);border-radius:6px;font-size:14px}
+label{font-size:13px;display:flex;align-items:center;gap:8px;margin:12px 0}
+button{background:var(--or);color:#fff;border:0;border-radius:8px;padding:12px 16px;font-weight:700;font-size:14px;cursor:pointer;width:100%;margin-top:6px}
+.doc h3{margin:0 0 6px;font-size:16px;border-bottom:2px solid var(--or);padding-bottom:6px}.doc p{font-size:13px;line-height:1.8;margin:8px 0}
+.sum{display:flex;justify-content:space-between;background:var(--cr);border-radius:8px;padding:10px 12px;font-weight:700;margin-top:10px}
+.muted{color:#9a7b62;font-size:12px}
+</style>
+</head>
+<body>
+<header><b>見積 → 売値計算 → 提案書</b><span class="tag">デモ（ダミーデータ）</span></header>
+<main>
+<section class="card">
+<h2>① 品目と数量を入れる</h2>
+<table id="t"><thead><tr><th>品目</th><th>仕入単価</th><th>数量</th><th class="n">売値（自動）</th></tr></thead><tbody></tbody></table>
+<label>利益率 <input type="number" id="rate" value="30" min="0" max="90"> %</label>
+<button id="go">提案書の下書きを作る</button>
+<p class="muted">※表示されている品目・金額はすべて架空のものです。</p>
+</section>
+<section class="card doc" id="doc">
+<h2>② できあがり</h2>
+<p class="muted">左で「提案書の下書きを作る」を押すと、ここに表示されます。</p>
+</section>
+</main>
+<script>
+const items=[["LED照明ユニット",4200,10],["配線部材セット",1800,10],["取付作業（1台）",3000,10]];
+const yen=n=>"¥"+Math.round(n).toLocaleString();
+const tb=document.querySelector("#t tbody"),rate=document.getElementById("rate");
+function draw(){tb.innerHTML=items.map((it,i)=>`<tr><td>${it[0]}</td><td>${yen(it[1])}</td><td><input type="number" min="0" value="${it[2]}" data-i="${i}"></td><td class="n">${yen(it[1]/(1-rate.value/100)*it[2])}</td></tr>`).join("");
+tb.querySelectorAll("input").forEach(el=>el.oninput=e=>{items[e.target.dataset.i][2]=+e.target.value||0;draw()})}
+rate.oninput=draw;draw();
+document.getElementById("go").onclick=()=>{const total=items.reduce((s,it)=>s+it[1]/(1-rate.value/100)*it[2],0);
+document.getElementById("doc").innerHTML=`<h2>② できあがり</h2><h3>照明設備更新のご提案</h3><p class="muted">サンプル株式会社 御中</p>
+<p><b>1. 現状の課題</b><br>既存照明の老朽化により、電気代と交換の手間がかかっています。</p>
+<p><b>2. ご提案内容</b><br>${items.filter(i=>i[2]>0).map(i=>i[0]+" × "+i[2]).join("、")}</p>
+<div class="sum"><span>合計（税抜）</span><span>${yen(total)}</span></div>`};
+</script>
+</body>
+</html>
