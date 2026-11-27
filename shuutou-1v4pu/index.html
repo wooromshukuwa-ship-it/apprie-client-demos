@@ -223,20 +223,7 @@ main{min-width:0;padding:24px 28px 40px}
         <div class="kpi"><div class="lab">進行中の受注金額</div><div class="val num" id="kAmount"></div><div class="sub">進行中案件の合計</div></div>
       </div>
 
-      <div class="row2">
-        <div class="panel">
-          <h2>工程ごとの案件数</h2>
-          <p class="desc">進行中の案件を「次にやる工程」で数えています。数が多い工程に作業が溜まっています。</p>
-          <div class="bars" id="stageBars"></div>
-        </div>
-        <div class="panel">
-          <h2>納期が近い案件</h2>
-          <p class="desc">納期の近い順に5件。クリックで内容を開きます。</p>
-          <ul class="duelist" id="dueList"></ul>
-        </div>
-      </div>
-
-      <div class="panel">
+      <div class="panel" style="margin-bottom:18px">
         <div class="phead">
           <div><h2>案件ごとの進み具合</h2><p class="desc" style="margin-bottom:0">点線のマスをクリックすると、その工程が今日の日付で完了になります。</p></div>
           <div class="grow"></div>
@@ -248,6 +235,18 @@ main{min-width:0;padding:24px 28px 40px}
           </div>
         </div>
         <div class="gwrap"><table class="gantt" id="gantt"></table></div>
+      </div>
+      <div class="row2">
+        <div class="panel">
+          <h2>工程ごとの案件数</h2>
+          <p class="desc">進行中の案件を「次にやる工程」で数えています。数が多い工程に作業が溜まっています。</p>
+          <div class="bars" id="stageBars"></div>
+        </div>
+        <div class="panel">
+          <h2>納期が近い案件</h2>
+          <p class="desc">納期の近い順に5件。クリックで内容を開きます。</p>
+          <ul class="duelist" id="dueList"></ul>
+        </div>
       </div>
     </section>
 
